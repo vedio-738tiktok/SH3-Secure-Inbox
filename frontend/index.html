@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<title>SH3 Secure Inbox</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e19;color:#edf5fc;font-family:Arial,sans-serif}
+main{max-width:720px;margin:auto;padding:28px 18px}
+header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #26384c;padding-bottom:20px}
+.logo{background:#102b40;color:#59c8f2;border:1px solid #39708e;padding:15px;border-radius:13px;font-weight:bold}
+h2{font-size:16px;margin:0}
+header p,.muted{color:#9aacc1;font-size:12px}
+.hero{padding:55px 5px 25px}
+.hero small{color:#59c8f2;letter-spacing:2px}
+h1{font-size:42px;line-height:1.4}
+h1 span{color:#59c8f2}
+.card{background:#101b2c;border:1px solid #26384c;border-radius:18px;padding:22px}
+label{display:block;margin:17px 0 8px}
+input,textarea{width:100%;padding:14px;background:#091321;border:1px solid #30445b;border-radius:10px;color:white;margin-top:8px;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:#168bb5;color:white;font-size:16px;font-weight:bold;margin-top:20px}
+.note{font-size:12px;color:#9aacc1;line-height:1.9}
+footer{text-align:center;color:#75889e;font-size:11px;margin-top:25px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">SH3</div>
+<div>
+<h2>SH3 SECURE INBOX</h2>
+<p>بوابة استقبال الرسائل والبلاغات</p>
+</div>
+</header>
+
+<section class="hero">
+<small>PRIVATE DIGITAL INVESTIGATIONS</small>
+<h1>أرسل رسالتك<br><span>إلى فريق SH3</span></h1>
+<p class="muted">بوابة مخصصة لاستقبال الرسائل والمعلومات والملفات.</p>
+</section>
+
+<section class="card">
+<h2>نموذج التواصل</h2>
+<p class="note">هذه واجهة أولية. الإرسال الفعلي لن يعمل حتى ربط خادم الاستقبال.</p>
+
+<form id="contact">
+<label>الاسم</label>
+<input type="text" placeholder="الاسم (اختياري)">
+
+<label>البريد الإلكتروني</label>
+<input type="email" placeholder="البريد (اختياري)">
+
+<label>عنوان الرسالة</label>
+<input type="text" required placeholder="موضوع الرسالة">
+
+<label>الرسالة</label>
+<textarea required placeholder="اكتب رسالتك هنا..."></textarea>
+
+<button type="button" onclick="alert('خدمة الاستقبال قيد التجهيز. لم يتم إرسال أي بيانات.')">إرسال الرسالة</button>
+</form>
+</section>
+
+<footer>
+SH3 PRIVATE DIGITAL INVESTIGATIONS
+<p>© 2026 SH3. جميع الحقوق محفوظة.</p>
+</footer>
+</main>
+</body>
+</html>
