@@ -1,99 +1,324 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080e19">
-<title>SH3 Secure Inbox</title>
-<style>
-*{box-sizing:border-box}
-html{width:100%;min-height:100%;overflow-x:hidden}
-body{margin:0;width:100%;min-height:100vh;overflow-x:hidden;background:#080e19;color:#edf5fc;font-family:Arial,sans-serif}
-main{width:100%;max-width:720px;min-width:0;margin:0 auto;padding:28px 18px}
-header,section,.card,form{min-width:0;max-width:100%}
-header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #26384c;padding-bottom:20px}
-.logo{flex-shrink:0;background:#102b40;color:#59c8f2;border:1px solid #39708e;padding:15px;border-radius:13px;font-weight:bold}
-h2{font-size:16px;margin:0}
-header p,.muted{color:#9aacc1;font-size:12px}
-.hero{padding:55px 5px 25px}
-.hero small{color:#59c8f2;letter-spacing:2px}
-h1{font-size:42px;line-height:1.4}
-h1 span{color:#59c8f2}
-.card{background:#101b2c;border:1px solid #26384c;border-radius:18px;padding:22px}
-label{display:block;margin:17px 0 8px}
-input,textarea{display:block;width:100%;max-width:100%;min-width:0;padding:14px;background:#091321;border:1px solid #30445b;border-radius:10px;color:white;margin-top:8px;font-size:15px}
-textarea{min-height:130px;resize:vertical}
-button{display:block;width:100%;max-width:100%;min-width:0;padding:15px;border:0;border-radius:11px;background:#168bb5;color:white;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}
-button:disabled{opacity:.6;cursor:not-allowed}
-.note{font-size:12px;color:#9aacc1;line-height:1.9}
-footer{text-align:center;color:#75889e;font-size:11px;margin-top:25px}
-#form-status{display:none;margin-top:15px;padding:12px;border-radius:10px;font-size:14px;line-height:1.7}
-#form-status.success{display:block;background:#103329;border:1px solid #237a5b;color:#b8f3d7}
-#form-status.error{display:block;background:#3b1d25;border:1px solid #8d3a4b;color:#ffd1d8}
-/* Honeypot: keep hidden from normal visitors. */
-.hp-field{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
-@media (max-width:600px){
-  main{width:100%;padding:18px 14px calc(28px + env(safe-area-inset-bottom))}
-  .hero{padding:30px 2px 18px}
-  h1{font-size:clamp(29px,8vw,38px);line-height:1.3;margin:14px 0}
-  .card{padding:17px 14px}
-  header{gap:10px;flex-wrap:nowrap}
-  header p{margin-bottom:0}
-  input,textarea{font-size:16px}
-  footer{padding-bottom:10px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080e19">
+  <title>SH3 Secure Inbox</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      background: #080e19;
+      color: #edf5fc;
+      font-family: Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    main {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 22px 16px 35px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #26384c;
+    }
+
+    .logo {
+      flex: 0 0 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #102b40;
+      color: #59c8f2;
+      border: 1px solid #39708e;
+      border-radius: 13px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    header div:last-child {
+      min-width: 0;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    header p, .muted {
+      color: #9aacc1;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .hero {
+      padding: 35px 0 22px;
+    }
+
+    .hero small {
+      color: #59c8f2;
+      letter-spacing: 1px;
+      font-size: 11px;
+    }
+
+    h1 {
+      margin: 14px 0;
+      font-size: clamp(28px, 7vw, 42px);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    h1 span {
+      color: #59c8f2;
+    }
+
+    .card {
+      width: 100%;
+      min-width: 0;
+      padding: 22px;
+      background: #101b2c;
+      border: 1px solid #26384c;
+      border-radius: 18px;
+    }
+
+    .card h2 {
+      font-size: 19px;
+    }
+
+    .note {
+      color: #9aacc1;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    form {
+      width: 100%;
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 7px;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 14px;
+      background: #091321;
+      border: 1px solid #30445b;
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #59c8f2;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      margin-top: 20px;
+      padding: 15px;
+      border: 0;
+      border-radius: 11px;
+      background: #168bb5;
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #form-status {
+      display: none;
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    #form-status.success {
+      display: block;
+      background: #103329;
+      border: 1px solid #237a5b;
+      color: #b8f3d7;
+    }
+
+    #form-status.error {
+      display: block;
+      background: #3b1d25;
+      border: 1px solid #8d3a4b;
+      color: #ffd1d8;
+    }
+
+    .hp-field {
+      position: absolute !important;
+      right: 10000px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+    }
+
+    footer {
+      width: 100%;
+      padding: 25px 5px 10px;
+      color: #75889e;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    @media screen and (max-width: 600px) {
+      main {
+        width: 100%;
+        padding: 16px 12px 30px;
+      }
+
+      .hero {
+        padding: 28px 2px 18px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .card {
+        padding: 18px 13px;
+        border-radius: 14px;
+      }
+
+      header {
+        gap: 10px;
+      }
+
+      h2 {
+        font-size: 15px;
+      }
+
+      header p {
+        font-size: 11px;
+        margin-bottom: 0;
+      }
+
+      input, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main>
-<header>
-<div class="logo">SH3</div>
-<div>
-<h2>SH3 SECURE INBOX</h2>
-<p>بوابة استقبال الرسائل والبلاغات</p>
-</div>
-</header>
+  <main>
+    <header>
+      <div class="logo">SH3</div>
+      <div>
+        <h2>SH3 SECURE INBOX</h2>
+        <p>بوابة استقبال الرسائل والبلاغات</p>
+      </div>
+    </header>
 
-<section class="hero">
-<small>PRIVATE DIGITAL INVESTIGATIONS</small>
-<h1>أرسل رسالتك<br><span>إلى فريق SH3</span></h1>
-<p class="muted">بوابة مخصصة لاستقبال الرسائل والبلاغات النصية بسرية.</p>
-</section>
+    <section class="hero">
+      <small>PRIVATE DIGITAL INVESTIGATIONS</small>
+      <h1>أرسل رسالتك<br><span>إلى فريق SH3</span></h1>
+      <p class="muted">
+        بوابة مخصصة لاستقبال الرسائل والبلاغات النصية بسرية.
+      </p>
+    </section>
 
-<section class="card">
-<h2>نموذج التواصل</h2>
-<p class="note">الاسم والبريد الإلكتروني اختياريان. لا ترسل معلومات شديدة الحساسية أو كلمات مرور.</p>
+    <section class="card">
+      <h2>نموذج التواصل</h2>
+      <p class="note">
+        الاسم والبريد الإلكتروني اختياريان. لا ترسل كلمات المرور أو المعلومات شديدة الحساسية.
+      </p>
 
-<form id="contact" autocomplete="on">
-<label for="sender_name">الاسم</label>
-<input id="sender_name" name="sender_name" type="text" maxlength="100" placeholder="الاسم (اختياري)">
+      <form id="contact" autocomplete="on">
+        <label for="sender_name">الاسم</label>
+        <input id="sender_name" name="sender_name"
+          type="text" maxlength="100" placeholder="الاسم (اختياري)">
 
-<label for="sender_email">البريد الإلكتروني</label>
-<input id="sender_email" name="sender_email" type="email" maxlength="254" placeholder="البريد (اختياري)">
+        <label for="sender_email">البريد الإلكتروني</label>
+        <input id="sender_email" name="sender_email"
+          type="email" maxlength="254" placeholder="البريد (اختياري)">
 
-<label for="subject">عنوان الرسالة</label>
-<input id="subject" name="subject" type="text" maxlength="200" required placeholder="موضوع الرسالة">
+        <label for="subject">عنوان الرسالة</label>
+        <input id="subject" name="subject"
+          type="text" maxlength="200" required placeholder="موضوع الرسالة">
 
-<label for="message">الرسالة</label>
-<textarea id="message" name="message" maxlength="10000" required placeholder="اكتب رسالتك هنا..."></textarea>
+        <label for="message">الرسالة</label>
+        <textarea id="message" name="message"
+          maxlength="10000" required placeholder="اكتب رسالتك هنا..."></textarea>
 
-<div class="hp-field" aria-hidden="true">
-<label for="website">اترك هذا الحقل فارغاً</label>
-<input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-</div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">اترك هذا الحقل فارغاً</label>
+          <input id="website" name="website"
+            type="text" tabindex="-1" autocomplete="off">
+        </div>
 
-<button id="submit-button" type="submit">إرسال الرسالة</button>
-<div id="form-status" role="status" aria-live="polite"></div>
-</form>
-</section>
+        <button id="submit-button" type="submit">
+          إرسال الرسالة
+        </button>
 
-<footer>
-SH3 PRIVATE DIGITAL INVESTIGATIONS
-<p>© 2026 SH3. جميع الحقوق محفوظة.</p>
-</footer>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js"></script>
-<script src="./app.js"></script>
+        <div id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <footer>
+      SH3 PRIVATE DIGITAL INVESTIGATIONS
+      <p>© 2026 SH3. جميع الحقوق محفوظة.</p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
