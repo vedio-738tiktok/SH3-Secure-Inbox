@@ -21,9 +21,15 @@ h1 span{color:#59c8f2}
 label{display:block;margin:17px 0 8px}
 input,textarea{width:100%;padding:14px;background:#091321;border:1px solid #30445b;border-radius:10px;color:white;margin-top:8px;font-size:15px}
 textarea{min-height:130px;resize:vertical}
-button{width:100%;padding:15px;border:0;border-radius:11px;background:#168bb5;color:white;font-size:16px;font-weight:bold;margin-top:20px}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:#168bb5;color:white;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
 .note{font-size:12px;color:#9aacc1;line-height:1.9}
 footer{text-align:center;color:#75889e;font-size:11px;margin-top:25px}
+#form-status{display:none;margin-top:15px;padding:12px;border-radius:10px;font-size:14px;line-height:1.7}
+#form-status.success{display:block;background:#103329;border:1px solid #237a5b;color:#b8f3d7}
+#form-status.error{display:block;background:#3b1d25;border:1px solid #8d3a4b;color:#ffd1d8}
+/* Honeypot: keep hidden from normal visitors. */
+.hp-field{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
 </style>
 </head>
 <body>
@@ -39,27 +45,33 @@ footer{text-align:center;color:#75889e;font-size:11px;margin-top:25px}
 <section class="hero">
 <small>PRIVATE DIGITAL INVESTIGATIONS</small>
 <h1>أرسل رسالتك<br><span>إلى فريق SH3</span></h1>
-<p class="muted">بوابة مخصصة لاستقبال الرسائل والمعلومات والملفات.</p>
+<p class="muted">بوابة مخصصة لاستقبال الرسائل والبلاغات النصية بسرية.</p>
 </section>
 
 <section class="card">
 <h2>نموذج التواصل</h2>
-<p class="note">هذه واجهة أولية. الإرسال الفعلي لن يعمل حتى ربط خادم الاستقبال.</p>
+<p class="note">الاسم والبريد الإلكتروني اختياريان. لا ترسل معلومات شديدة الحساسية أو كلمات مرور.</p>
 
-<form id="contact">
-<label>الاسم</label>
-<input type="text" placeholder="الاسم (اختياري)">
+<form id="contact" autocomplete="on">
+<label for="sender_name">الاسم</label>
+<input id="sender_name" name="sender_name" type="text" maxlength="100" placeholder="الاسم (اختياري)">
 
-<label>البريد الإلكتروني</label>
-<input type="email" placeholder="البريد (اختياري)">
+<label for="sender_email">البريد الإلكتروني</label>
+<input id="sender_email" name="sender_email" type="email" maxlength="254" placeholder="البريد (اختياري)">
 
-<label>عنوان الرسالة</label>
-<input type="text" required placeholder="موضوع الرسالة">
+<label for="subject">عنوان الرسالة</label>
+<input id="subject" name="subject" type="text" maxlength="200" required placeholder="موضوع الرسالة">
 
-<label>الرسالة</label>
-<textarea required placeholder="اكتب رسالتك هنا..."></textarea>
+<label for="message">الرسالة</label>
+<textarea id="message" name="message" maxlength="10000" required placeholder="اكتب رسالتك هنا..."></textarea>
 
-<button type="button" onclick="alert('خدمة الاستقبال قيد التجهيز. لم يتم إرسال أي بيانات.')">إرسال الرسالة</button>
+<div class="hp-field" aria-hidden="true">
+<label for="website">اترك هذا الحقل فارغاً</label>
+<input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+</div>
+
+<button id="submit-button" type="submit">إرسال الرسالة</button>
+<div id="form-status" role="status" aria-live="polite"></div>
 </form>
 </section>
 
@@ -68,5 +80,8 @@ SH3 PRIVATE DIGITAL INVESTIGATIONS
 <p>© 2026 SH3. جميع الحقوق محفوظة.</p>
 </footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>
