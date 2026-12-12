@@ -14,7 +14,9 @@
     }
 
     html {
+      display: block;
       width: 100%;
+      max-width: 100%;
       min-height: 100%;
       margin: 0;
       padding: 0;
@@ -23,7 +25,9 @@
     }
 
     body {
+      display: block;
       width: 100%;
+      max-width: 100%;
       min-width: 0;
       min-height: 100vh;
       margin: 0;
@@ -87,6 +91,7 @@
 
     .hero {
       width: 100%;
+      min-width: 0;
       padding: 35px 0 22px;
     }
 
@@ -108,7 +113,9 @@
     }
 
     .card {
+      display: block;
       width: 100%;
+      max-width: 100%;
       min-width: 0;
       padding: 22px;
       border: 1px solid #26384c;
@@ -128,6 +135,7 @@
 
     form {
       width: 100%;
+      max-width: 100%;
       min-width: 0;
       margin: 0;
     }
@@ -191,6 +199,7 @@
     #form-status {
       display: none;
       width: 100%;
+      max-width: 100%;
       margin-top: 15px;
       padding: 12px;
       border-radius: 10px;
@@ -213,16 +222,26 @@
       color: #ffd1d8;
     }
 
+    /*
+      إخفاء حقل الحماية دون وضعه على بعد آلاف البكسلات
+      حتى لا يوسّع مساحة الصفحة أفقياً.
+    */
     .hp-field {
       position: absolute !important;
-      right: 10000px !important;
       width: 1px !important;
       height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
       overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      clip-path: inset(50%) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
     }
 
     footer {
       width: 100%;
+      max-width: 100%;
       padding: 25px 5px 10px;
       color: #75889e;
       text-align: center;
@@ -232,9 +251,17 @@
     }
 
     @media screen and (max-width: 600px) {
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
       main {
         width: 100%;
         max-width: 100%;
+        margin: 0;
         padding: 16px 12px 30px;
       }
 
@@ -247,6 +274,7 @@
       }
 
       .card {
+        width: 100%;
         padding: 18px 13px;
         border-radius: 14px;
       }
@@ -271,7 +299,6 @@
     }
   </style>
 
-  <!-- تحميل الملفات بالترتيب دون إيقاف بناء الصفحة -->
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="./config.js"></script>
   <script defer src="./app.js"></script>
