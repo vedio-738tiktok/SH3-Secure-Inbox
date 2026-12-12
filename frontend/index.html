@@ -3,8 +3,9 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080e19">
+  <meta name="description" content="SH3 Secure Inbox - بوابة استقبال الرسائل والبلاغات">
   <title>SH3 Secure Inbox</title>
 
   <style>
@@ -12,16 +13,22 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html {
+      width: 100%;
+      min-height: 100%;
       margin: 0;
       padding: 0;
-      width: 100%;
-      max-width: 100%;
-      min-height: 100%;
-      overflow-x: clip;
+      overflow-x: hidden;
+      background: #080e19;
     }
 
     body {
+      width: 100%;
+      min-width: 0;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
       background: #080e19;
       color: #edf5fc;
       font-family: Arial, sans-serif;
@@ -29,8 +36,10 @@
     }
 
     main {
+      display: block;
       width: 100%;
       max-width: 680px;
+      min-width: 0;
       margin: 0 auto;
       padding: 22px 16px 35px;
     }
@@ -46,17 +55,17 @@
     }
 
     .logo {
-      flex: 0 0 52px;
-      height: 52px;
       display: flex;
+      flex: 0 0 52px;
       align-items: center;
       justify-content: center;
-      background: #102b40;
-      color: #59c8f2;
+      height: 52px;
       border: 1px solid #39708e;
       border-radius: 13px;
-      font-weight: bold;
+      background: #102b40;
+      color: #59c8f2;
       font-size: 18px;
+      font-weight: bold;
     }
 
     header div:last-child {
@@ -68,7 +77,8 @@
       font-size: 17px;
     }
 
-    header p, .muted {
+    header p,
+    .muted {
       color: #9aacc1;
       font-size: 13px;
       line-height: 1.7;
@@ -76,13 +86,14 @@
     }
 
     .hero {
+      width: 100%;
       padding: 35px 0 22px;
     }
 
     .hero small {
       color: #59c8f2;
-      letter-spacing: 1px;
       font-size: 11px;
+      letter-spacing: 1px;
     }
 
     h1 {
@@ -100,9 +111,9 @@
       width: 100%;
       min-width: 0;
       padding: 22px;
-      background: #101b2c;
       border: 1px solid #26384c;
       border-radius: 18px;
+      background: #101b2c;
     }
 
     .card h2 {
@@ -118,6 +129,7 @@
     form {
       width: 100%;
       min-width: 0;
+      margin: 0;
     }
 
     label {
@@ -126,23 +138,25 @@
       font-size: 14px;
     }
 
-    input, textarea {
+    input,
+    textarea {
       display: block;
       width: 100%;
       max-width: 100%;
       min-width: 0;
       margin: 0;
       padding: 14px;
-      background: #091321;
       border: 1px solid #30445b;
       border-radius: 10px;
+      outline: none;
+      background: #091321;
       color: #fff;
       font-family: inherit;
       font-size: 16px;
-      outline: none;
     }
 
-    input:focus, textarea:focus {
+    input:focus,
+    textarea:focus {
       border-color: #59c8f2;
     }
 
@@ -162,7 +176,7 @@
       border: 0;
       border-radius: 11px;
       background: #168bb5;
-      color: white;
+      color: #fff;
       font-family: inherit;
       font-size: 16px;
       font-weight: bold;
@@ -187,15 +201,15 @@
 
     #form-status.success {
       display: block;
-      background: #103329;
       border: 1px solid #237a5b;
+      background: #103329;
       color: #b8f3d7;
     }
 
     #form-status.error {
       display: block;
-      background: #3b1d25;
       border: 1px solid #8d3a4b;
+      background: #3b1d25;
       color: #ffd1d8;
     }
 
@@ -220,6 +234,7 @@
     @media screen and (max-width: 600px) {
       main {
         width: 100%;
+        max-width: 100%;
         padding: 16px 12px 30px;
       }
 
@@ -245,15 +260,21 @@
       }
 
       header p {
-        font-size: 11px;
         margin-bottom: 0;
+        font-size: 11px;
       }
 
-      input, textarea {
+      input,
+      textarea {
         font-size: 16px;
       }
     }
   </style>
+
+  <!-- تحميل الملفات بالترتيب دون إيقاف بناء الصفحة -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./app.js"></script>
 </head>
 
 <body>
@@ -268,7 +289,10 @@
 
     <section class="hero">
       <small>PRIVATE DIGITAL INVESTIGATIONS</small>
-      <h1>أرسل رسالتك<br><span>إلى فريق SH3</span></h1>
+      <h1>
+        أرسل رسالتك<br>
+        <span>إلى فريق SH3</span>
+      </h1>
       <p class="muted">
         بوابة مخصصة لاستقبال الرسائل والبلاغات النصية بسرية.
       </p>
@@ -276,38 +300,70 @@
 
     <section class="card">
       <h2>نموذج التواصل</h2>
+
       <p class="note">
-        الاسم والبريد الإلكتروني اختياريان. لا ترسل كلمات المرور أو المعلومات شديدة الحساسية.
+        الاسم والبريد الإلكتروني اختياريان.
+        لا ترسل كلمات المرور أو المعلومات شديدة الحساسية.
       </p>
 
       <form id="contact" autocomplete="on">
         <label for="sender_name">الاسم</label>
-        <input id="sender_name" name="sender_name"
-          type="text" maxlength="100" placeholder="الاسم (اختياري)">
+        <input
+          id="sender_name"
+          name="sender_name"
+          type="text"
+          maxlength="100"
+          placeholder="الاسم (اختياري)"
+        >
 
         <label for="sender_email">البريد الإلكتروني</label>
-        <input id="sender_email" name="sender_email"
-          type="email" maxlength="254" placeholder="البريد (اختياري)">
+        <input
+          id="sender_email"
+          name="sender_email"
+          type="email"
+          maxlength="254"
+          placeholder="البريد (اختياري)"
+        >
 
         <label for="subject">عنوان الرسالة</label>
-        <input id="subject" name="subject"
-          type="text" maxlength="200" required placeholder="موضوع الرسالة">
+        <input
+          id="subject"
+          name="subject"
+          type="text"
+          maxlength="200"
+          required
+          placeholder="موضوع الرسالة"
+        >
 
         <label for="message">الرسالة</label>
-        <textarea id="message" name="message"
-          maxlength="10000" required placeholder="اكتب رسالتك هنا..."></textarea>
+        <textarea
+          id="message"
+          name="message"
+          maxlength="10000"
+          required
+          placeholder="اكتب رسالتك هنا..."
+        ></textarea>
 
         <div class="hp-field" aria-hidden="true">
           <label for="website">اترك هذا الحقل فارغاً</label>
-          <input id="website" name="website"
-            type="text" tabindex="-1" autocomplete="off">
+          <input
+            id="website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          >
         </div>
 
         <button id="submit-button" type="submit">
           إرسال الرسالة
         </button>
 
-        <div id="form-status" role="status" aria-live="polite"></div>
+        <div
+          id="form-status"
+          role="status"
+          aria-live="polite"
+        ></div>
       </form>
     </section>
 
@@ -316,9 +372,5 @@
       <p>© 2026 SH3. جميع الحقوق محفوظة.</p>
     </footer>
   </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js"></script>
-  <script src="./app.js"></script>
 </body>
 </html>
