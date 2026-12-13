@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -54,6 +53,21 @@
     el.textContent = msg;
     el.className = "status " + kind;
   };
+
+  function formatDate(value) {
+    if (!value) return "غير متوفر";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return "غير متوفر";
+    }
+
+    return new Intl.DateTimeFormat("ar", {
+      dateStyle: "long",
+      timeStyle: "short"
+    }).format(date);
+  }
 
   function showLogin() {
     dashboard.hidden = true;
@@ -196,14 +210,14 @@
     }
   }
 
-  // تحميل البلاغات
+  // تحميل البلاغات مع رقم البلاغ
   async function loadMessages() {
     setStatus(dataStatus, "جارٍ تحميل البلاغات...");
 
     const { data, error } = await db
       .from("inbox_messages")
       .select(
-        "id,created_at,sender_name,sender_email,subject,message,status"
+        "id,created_at,reference_number,sender_name,sender_email,subject,message,status"
       )
       .order("created_at", { ascending: false })
       .limit(500);
@@ -242,6 +256,7 @@
         filter === "all" || r.status === filter;
 
       const hay = [
+        r.reference_number,
         r.subject,
         r.message,
         r.sender_name,
@@ -271,27 +286,34 @@
     }
 
     host.innerHTML = visible.map((r) => {
-      const date = r.created_at
-        ? new Date(r.created_at).toLocaleString("ar")
-        : "—";
+      const date = formatDate(r.created_at);
 
       return (
         '<article class="message">' +
+
           '<div class="message-head">' +
             '<div>' +
+
               '<h3>' + esc(r.subject) + '</h3>' +
+
               '<div class="meta">' +
                 esc(r.sender_name || "بدون اسم") +
                 " · " +
                 esc(r.sender_email || "بدون بريد") +
                 "<br>" +
+                "رقم البلاغ: " +
+                esc(r.reference_number || "غير متوفر") +
+                "<br>" +
+                "تاريخ الاستقبال: " +
                 esc(date) +
               '</div>' +
+
             '</div>' +
 
             '<span class="tag">' +
               esc(statusNames[r.status] || r.status || "—") +
             '</span>' +
+
           '</div>' +
 
           '<p class="preview">' +
@@ -299,6 +321,7 @@
           '</p>' +
 
           '<div class="actions">' +
+
             '<button type="button" class="secondary details" data-id="' +
               esc(r.id) +
             '">' +
@@ -316,7 +339,9 @@
               ).join("") +
 
             '</select>' +
+
           '</div>' +
+
         '</article>'
       );
     }).join("");
@@ -335,6 +360,11 @@
     if (!r) return;
 
     $("detail-content").innerHTML =
+
+      '<p class="meta">رقم البلاغ: ' +
+        esc(r.reference_number || "غير متوفر") +
+      '</p>' +
+
       '<p class="meta">العنوان: ' +
         esc(r.subject) +
       '</p>' +
@@ -347,12 +377,8 @@
         esc(r.sender_email || "بدون بريد") +
       '</p>' +
 
-      '<p class="meta">التاريخ: ' +
-        esc(
-          r.created_at
-            ? new Date(r.created_at).toLocaleString("ar")
-            : "—"
-        ) +
+      '<p class="meta">تاريخ الاستقبال: ' +
+        esc(formatDate(r.created_at)) +
       '</p>' +
 
       '<p class="detail-text">' +
@@ -446,3 +472,4 @@
   });
 
 })();
+      
